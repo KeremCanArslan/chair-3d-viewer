@@ -1,0 +1,7 @@
+{
+  "currency": "USD",
+  "base": 189,
+  "frame": {"graphite": 0, "white": 0, "olive": 12, "brick": 12},
+  "seat": {"birch": 0, "walnut": 18, "black": 18},
+  "cushion": {"none": 0, "oat": 29, "charcoal": 29}
+}

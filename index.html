@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'self' blob: data:; img-src 'self' blob: data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plywood chair in 3D | Pick the frame, wood and cushion</title>
+  <meta name="description" content="Turn the chair, zoom in, change the frame colour, the wood and the cushion, and see the price change. Sample product page.">
+  <meta property="og:title" content="Plywood chair in 3D">
+  <meta property="og:description" content="Turn the chair, zoom in, change the frame colour, the wood and the cushion, and see the price change. Sample product page.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#e4e2dd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%231c46b8'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to chair</a>
+  <main id="main">
+    <div class="hero">
+      <div class="studio">
+        <header class="intro">
+          <h1>Plywood<br class="title-break"> chair</h1>
+          <p>Bent birch plywood on a steel tube frame.</p>
+        </header>
+        <div id="stage" data-state="poster">
+          <img id="poster" width="1620" height="1200" fetchpriority="high" alt="Plywood chair, graphite frame, natural birch, no cushion" data-default="posters/graphite-birch-none.webp">
+          <script>
+            {
+              const query = new URLSearchParams(location.search)
+              const options = {"frame":["graphite","white","olive","brick"],"seat":["birch","walnut","black"],"cushion":["none","oat","charcoal"]}
+              const selected = Object.keys(options).map(key => {
+                const value = query.get(key)
+                return options[key].includes(value) ? value : options[key][0]
+              })
+              const poster = document.getElementById('poster')
+              poster.src = location.search ? 'posters/' + selected.join('-') + '.webp' : poster.dataset.default
+            }
+          </script>
+          <noscript><img width="1620" height="1200" src="posters/graphite-birch-none.webp" alt="Plywood chair, graphite frame, natural birch, no cushion"></noscript>
+          <div id="scene" tabindex="0" aria-label="Plywood chair in 3D" role="group"></div>
+          <svg id="dimensions" aria-hidden="true" hidden></svg>
+        </div>
+        <div class="scene-details">
+          <div id="status" role="status">
+            <span id="loading" hidden>Loading 3D <span id="percent" aria-hidden="true">0%</span><progress id="progress" max="100" value="0" aria-hidden="true"></progress></span>
+            <span id="error" hidden>The 3D view did not load.</span>
+            <span id="unsupported" hidden>This browser cannot show the 3D view. The picture still follows your choices.</span>
+            <button id="retry" hidden>Try again</button>
+          </div>
+          <div id="tools">
+            <button id="sizes" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M2.5 6.5h11v5h-11zM5 6.5v2m3-2v2m3-2v2"/></svg><span>Show sizes</span></button>
+            <button id="ar" hidden><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="m8 2.5 5 3v5l-5 3-5-3v-5l5-3Z M3 5.5l5 3 5-3M8 8.5v5"/></svg><span>View in your room</span></button>
+            <button id="reset" hidden><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M3 6a5 5 0 1 1 0 4m0-7v3h3"/></svg><span>Reset view</span></button>
+            <span id="hint">Drag to turn<span class="mouse-hint">, click and scroll to zoom</span><span class="touch-hint">, pinch to zoom</span></span>
+            <span id="ar-message" role="status"></span>
+          </div>
+          <div id="size">480 W × 530 D × 800 H mm, seat height <span id="height">450</span> mm</div>
+        </div>
+        <div class="configuration">
+          <form id="options" autocomplete="off">
+            <fieldset>
+              <legend>Frame <span data-choice="frame">Graphite</span></legend>
+              <div class="swatches">
+                <label><input type="radio" name="frame" value="graphite" checked> <span class="sr-only">Graphite</span></label>
+                <label><input type="radio" name="frame" value="white"> <span class="sr-only">White</span></label>
+                <label><input type="radio" name="frame" value="olive"> <span class="sr-only">Olive</span></label>
+                <label><input type="radio" name="frame" value="brick"> <span class="sr-only">Brick red</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Seat and back <span data-choice="seat">Natural birch</span></legend>
+              <div class="swatches">
+                <label><input type="radio" name="seat" value="birch" checked> <span class="sr-only">Natural birch</span></label>
+                <label><input type="radio" name="seat" value="walnut"> <span class="sr-only">Walnut stain</span></label>
+                <label><input type="radio" name="seat" value="black"> <span class="sr-only">Black stain</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Cushion <span data-choice="cushion">None</span></legend>
+              <div class="swatches">
+                <label><input type="radio" name="cushion" value="none" checked> <span class="sr-only">None</span></label>
+                <label><input type="radio" name="cushion" value="oat"> <span class="sr-only">Oat felt</span></label>
+                <label><input type="radio" name="cushion" value="charcoal"> <span class="sr-only">Charcoal felt</span></label>
+              </div>
+            </fieldset>
+          </form>
+          <div class="purchase">
+            <p class="pricing"><strong id="price" aria-live="polite" aria-atomic="true"></strong> <small>Sample prices</small></p>
+            <a class="primary" href="#request">Request this chair</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section id="request">
+      <div class="request-summary">
+        <h2>Request this chair</h2>
+        <p>The request arrives with the exact chair picked above, so nobody has to ask which one.</p>
+        <img id="summary" loading="lazy" width="1620" height="1200" alt="">
+        <dl>
+          <dt>Frame</dt><dd data-choice="frame">Graphite</dd>
+          <dt>Seat and back</dt><dd data-choice="seat">Natural birch</dd>
+          <dt>Cushion</dt><dd data-choice="cushion">None</dd>
+          <dt>Size</dt><dd class="request-size">480&nbsp;W × 530&nbsp;D × 800&nbsp;H&nbsp;mm</dd>
+          <dt>Price</dt><dd id="total"></dd>
+        </dl>
+      </div>
+      <div class="request-content">
+        <form id="form" novalidate method="post">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" inputmode="text" enterkeyhint="next" maxlength="80" required aria-describedby="name-error">
+          <span id="name-error" hidden><span class="error-icon" aria-hidden="true">!</span> Enter your name.</span>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="send" maxlength="254" required spellcheck="false" aria-describedby="email-error">
+          <span id="email-error" hidden><span class="error-icon" aria-hidden="true">!</span> Enter an email address like name@example.com.</span>
+          <label for="note">Note (optional)</label>
+          <textarea id="note" name="note" inputmode="text" enterkeyhint="done" maxlength="600" aria-describedby="note-help" rows="1"></textarea>
+          <small id="note-help">Quantity, delivery place, deadline.</small>
+          <button class="primary" type="submit" disabled>Send request</button>
+        </form>
+        <div id="result" hidden>
+          <h3 tabindex="-1">This is a sample page, nothing was sent. On your site this arrives in your inbox as:</h3>
+          <pre id="mail"><span></span><span></span></pre>
+          <button id="edit">Edit request</button>
+        </div>
+      </div>
+    </section>
+    <section id="share">
+      <div class="section-inner">
+        <h2>Put it on your site</h2>
+        <p>This code shows the chair as you set it above. The 3D file starts loading when a visitor reaches it.</p>
+        <textarea id="code" readonly aria-label="Embed code" translate="no" rows="3" spellcheck="false"></textarea>
+        <div class="share-actions">
+          <button id="copy">Copy code</button>
+          <a id="open" href="embed.html">Open the embed page</a>
+        </div>
+        <div class="platforms">
+          <p><strong>Shopify</strong> <span>In the theme editor, add a Custom Liquid block to the product page and paste the code.</span></p>
+          <p><strong>WordPress</strong> <span>Add a Custom HTML block to the page and paste the code.</span></p>
+          <p><strong>Custom site</strong> <span>Paste it where the product photo is now.</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="section-inner">
+      <p>Own concept design, not a client project.</p>
+      <p>3D viewer: Google model-viewer, Apache 2.0.</p>
+    </div>
+  </footer>
+  <script>
+    {
+      const error = document.getElementById('error')
+      const retry = document.getElementById('retry')
+      const sizes = document.getElementById('sizes')
+      const reload = () => {
+        document.getElementById('scene').focus({preventScroll: true})
+        location.reload()
+      }
+      function show() {
+        if (document.activeElement === sizes) document.getElementById('scene').focus({preventScroll: true})
+        sizes.hidden = true
+        error.hidden = retry.hidden = false
+        retry.addEventListener('click', reload)
+      }
+      const timer = setTimeout(show, 12000)
+      function moduleError(event) {
+        if (event.target.id === 'app-module') {
+          clearTimeout(timer)
+          show()
+        }
+      }
+      window.addEventListener('error', moduleError, true)
+      document.addEventListener('app-ready', () => {
+        clearTimeout(timer)
+        window.removeEventListener('error', moduleError, true)
+        retry.removeEventListener('click', reload)
+        if (document.getElementById('stage').dataset.state === 'poster') {
+          if (document.activeElement === retry) document.getElementById('scene').focus({preventScroll: true})
+          error.hidden = retry.hidden = true
+          sizes.hidden = false
+        }
+      }, {once: true})
+    }
+  </script>
+  <script id="app-module" type="module" src="js/app.js"></script>
+</body>
+</html>

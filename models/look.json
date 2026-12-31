@@ -1,0 +1,54 @@
+{
+  "frame": {
+    "graphite": {
+      "hex": "#404142",
+      "roughness": 0.4
+    },
+    "white": {
+      "hex": "#f0eee9",
+      "roughness": 0.4
+    },
+    "olive": {
+      "hex": "#757558",
+      "roughness": 0.4
+    },
+    "brick": {
+      "hex": "#9a4a37",
+      "roughness": 0.4
+    }
+  },
+  "seat": {
+    "birch": {
+      "texture": "models/wood-birch.webp"
+    },
+    "walnut": {
+      "texture": "models/wood-walnut.webp"
+    },
+    "black": {
+      "texture": "models/wood-black.webp"
+    }
+  },
+  "cushion": {
+    "oat": {
+      "hex": "#cdbfa6"
+    },
+    "charcoal": {
+      "hex": "#4b4a49"
+    }
+  },
+  "camera": {
+    "orbit": "35deg 76deg 2.45m",
+    "target": "0m 0.37m 0m",
+    "fov": "27deg",
+    "minOrbit": "auto 15deg 0.65m",
+    "maxOrbit": "auto 88deg 3.5m",
+    "minFov": "15deg",
+    "maxFov": "27deg"
+  },
+  "exposure": 1,
+  "toneMapping": "neutral",
+  "seatHeight": {
+    "none": 450,
+    "cushion": 465.0
+  }
+}
